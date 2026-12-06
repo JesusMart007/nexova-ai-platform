@@ -2,7 +2,7 @@
 
 Full-stack monorepo for **Nexova**, a fictional company I'm building milestone by milestone during the [4Geeks Academy AI Engineering programme](https://4geeksacademy.com/en/career-programs/ai-engineering). It brings together a centralised **FastAPI** backend, two **Next.js** frontends and the data scripts that feed them.
 
-> **Where's the code?** Each milestone is developed in its own `feature/*` branch. The latest, [`feature/serialization-audit`](https://github.com/JesusMart007/ai-engineering-company-project-monorepo/tree/feature/serialization-audit), contains the complete project.
+> **Where's the code?** Each milestone is developed in its own `feature/*` branch. The latest, [`feat/telemetry-report-endpoint`](https://github.com/JesusMart007/ai-engineering-company-project-monorepo/tree/feat/telemetry-report-endpoint), contains the complete project.
 
 ![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
 ![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)
@@ -23,6 +23,7 @@ Full-stack monorepo for **Nexova**, a fictional company I'm building milestone b
 | **Inventory** | Assets with inbound and outbound orders, and stock calculated from movements. Uses foreign keys and an idempotent seed. | SQLModel ORM · PostgreSQL (Supabase) |
 | **Backoffice** | An internal app for suppliers, incidents, inventory and accounts, with route guards and session checks. | Next.js · React · TypeScript · Jest |
 | **Talent pipeline website** | A public candidate tracker with search, filters and notes. The home page is rendered on the server. | Next.js 16 · React 19 · Tailwind CSS 4 |
+| **Telemetry pipeline** | Captures events from the backoffice, validates and stores them, then a Pandas pipeline turns them into four technical metrics (volume, errors, latency and failed logins). Served by a protected `GET /telemetry/report` and shown on a `/telemetry` dashboard. | FastAPI · SQLModel · Pandas · Next.js |
 
 <details>
 <summary><strong>API endpoints (Swagger UI)</strong></summary>
@@ -42,6 +43,8 @@ Full-stack monorepo for **Nexova**, a fictional company I'm building milestone b
   - desktop CLS on `/suppliers`: **0.118 → 0.008**
 
   Full results: [`REPORT.md`](https://github.com/JesusMart007/ai-engineering-company-project-monorepo/blob/feature/serialization-audit/REPORT.md).
+- **Caching where it pays off:** TTL caching for incident and inventory reads, a 60-second cache on the telemetry report, plus lazy loading and `useMemo` in the frontend.
+- **Design before code:** the telemetry pipeline started as a written design plan, then shipped in three stages (capture, storage, report), each in its own branch.
 - **Everything runs with one command** using Docker Compose.
 
 ![Lighthouse report for the backoffice suppliers page: 100 on Performance, Accessibility, Best Practices and SEO](https://github.com/JesusMart007/ai-engineering-company-project-monorepo/blob/feature/serialization-audit/audit/after/backoffice-suppliers-desktop.png?raw=true)
@@ -51,7 +54,7 @@ Full-stack monorepo for **Nexova**, a fictional company I'm building milestone b
 ```bash
 git clone https://github.com/JesusMart007/ai-engineering-company-project-monorepo.git
 cd ai-engineering-company-project-monorepo
-git checkout feature/serialization-audit
+git checkout feat/telemetry-report-endpoint
 cp .env.example .env        # fill in SECRET_KEY, DATABASE_URL, etc.
 docker compose up --build
 ```
@@ -67,7 +70,7 @@ cd services/api
 uv sync
 uv run seed                                 # 15 suppliers
 uv run uvicorn main:app --reload --port 8000
-uv run pytest                               # 217 tests
+uv run pytest                               # 200+ tests
 ```
 
 More detail in [`services/api/README.md`](https://github.com/JesusMart007/ai-engineering-company-project-monorepo/blob/feature/serialization-audit/services/api/README.md).
