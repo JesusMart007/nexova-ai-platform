@@ -4,6 +4,8 @@ Full-stack monorepo for **Nexova**, a fictional company I'm building milestone b
 
 > **About this repository:** the complete project on a single branch. The milestone-by-milestone history (one pull request per milestone) lives in the original bootcamp repository, [ai-engineering-company-project-monorepo](https://github.com/JesusMart007/ai-engineering-company-project-monorepo).
 
+> **Live demo:** [nexova-api-vuj2.onrender.com/docs](https://nexova-api-vuj2.onrender.com/docs) is the interactive Swagger UI for the API. It runs on Render's free tier, so the first request after a quiet spell can take up to a minute while the service wakes up. To try the protected routes, register and log in through the `/auth` endpoints, then click **Authorize**.
+
 ![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
 ![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Supabase-4169E1?logo=postgresql&logoColor=white)
