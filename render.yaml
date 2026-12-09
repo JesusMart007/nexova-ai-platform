@@ -1,0 +1,23 @@
+# Render Blueprint: deploys the Nexova FastAPI backend (Swagger UI at /docs).
+# The API imports packages/shared and services/telemetry, so it builds from the repo root.
+services:
+  - type: web
+    name: nexova-api
+    runtime: python
+    plan: free
+    region: frankfurt
+    branch: main
+    buildCommand: pip install uv && cd services/api && uv sync --frozen --no-dev
+    startCommand: cd services/api && uv run --no-sync uvicorn main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /docs
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: SECRET_KEY
+        generateValue: true
+      - key: ALGORITHM
+        value: HS256
+      - key: ACCESS_TOKEN_EXPIRE_MINUTES
+        value: "30"
+      - key: DATABASE_URL
+        sync: false
